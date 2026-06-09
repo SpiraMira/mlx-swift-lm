@@ -28,8 +28,10 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/ml-explore/mlx-swift", .upToNextMinor(from: "0.31.3")),
         // downstream(grio): point swift-transformers at the SpiraMira fork so the
-        // package identity resolves to a single URL across the app graph.
-        .package(url: "https://github.com/SpiraMira/swift-transformers", branch: "integration"),
+        // package identity resolves to a single URL. Versioned (not branch) because a
+        // version-pinned package may not declare a branch dependency. 1.2.2 is the fork's
+        // integration tag.
+        .package(url: "https://github.com/SpiraMira/swift-transformers", .upToNextMinor(from: "1.2.0")),
     ],
     targets: [
         .target(
