@@ -27,10 +27,9 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/ml-explore/mlx-swift", .upToNextMinor(from: "0.31.3")),
-        .package(
-            url: "https://github.com/huggingface/swift-transformers",
-            .upToNextMinor(from: "1.2.0")
-        ),
+        // downstream(grio): point swift-transformers at the SpiraMira fork so the
+        // package identity resolves to a single URL across the app graph.
+        .package(url: "https://github.com/SpiraMira/swift-transformers", branch: "integration"),
     ],
     targets: [
         .target(
